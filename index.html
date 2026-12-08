@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explore the date and local time of the earliest sunset in 2026 across the contiguous United States.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="data:,">
+    <title>The earliest sunset of the year</title>
+  </head>
+  <body>
+    <main>
+      <article id="graphic" aria-labelledby="headline">
+        <header class="graphic-header">
+          <h1 id="headline">The earliest sunset of the year</h1>
+          <p class="subtitle">The date of the earliest sunset across the contiguous United States in 2026.</p>
+        </header>
+        <figure class="map-figure">
+          <svg id="sunset-map" viewBox="0 0 1120 690" tabindex="0"
+            aria-label="Map of the 2026 earliest sunset dates in the contiguous United States"
+            aria-describedby="map-help methodology"></svg>
+          <figcaption id="map-help" class="map-help">
+            <span class="pointer-help">Select a location on the map to see its local sunset time.</span>
+            <span class="keyboard-help">Use arrow keys to move the marker and Enter to select a location.</span>
+          </figcaption>
+        </figure>
+        <section id="location" class="location" aria-label="Selected location" aria-live="polite" hidden></section>
+        <p id="methodology" class="methodology">Calculated using Astronomy Engine for 2026, assuming a level horizon and zero observer elevation. Actual sunset times vary with atmospheric conditions and local terrain.</p>
+      </article>
+      <noscript><p>This map requires JavaScript.</p></noscript>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
