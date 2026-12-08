@@ -5,6 +5,9 @@ import { decodeMapData } from './map-data.js';
 
 const svg = document.querySelector('#sunset-map');
 const locationPanel = document.querySelector('#location');
+const locationStatus = document.querySelector('#location-status');
+const pointerHelp = document.querySelector('#map-help .pointer-help');
+const defaultHelp = pointerHelp.textContent;
 
 try {
   const response = await fetch(`${import.meta.env.BASE_URL}data/sunset-2026.json`);
@@ -15,13 +18,18 @@ try {
 
   function interact(event) {
     const pending = setup ??= import('./interaction.js').then(({ connectInteraction }) =>
-      connectInteraction(svg, map, data, locationPanel),
-    );
-    pending.then((handle) => handle(event)).catch((error) => {
-      console.error(error);
+      connectInteraction(svg, map, data, locationPanel, locationStatus),
+    ).catch((error) => {
       setup = undefined;
-      locationPanel.hidden = false;
-      locationPanel.textContent = 'Sunset details could not be loaded. Please try again.';
+      throw error;
+    });
+    pending.then((handle) => {
+      handle(event);
+      if (pointerHelp.textContent !== defaultHelp) pointerHelp.textContent = defaultHelp;
+    }).catch((error) => {
+      console.error(error);
+      locationStatus.textContent = 'Sunset details could not be loaded. Please try again.';
+      pointerHelp.textContent = locationStatus.textContent;
     });
   }
 

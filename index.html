@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="description" content="Explore the date and local time of the earliest sunset in 2026 across the contiguous United States.">
     <meta name="theme-color" content="#ffffff">
     <link rel="icon" href="data:,">
@@ -16,15 +16,21 @@
           <p class="subtitle">The date of the earliest sunset across the contiguous United States in 2026.</p>
         </header>
         <figure class="map-figure">
-          <svg id="sunset-map" viewBox="0 0 1120 690" tabindex="0"
-            aria-label="Map of the 2026 earliest sunset dates in the contiguous United States"
-            aria-describedby="map-help methodology"></svg>
+          <div class="map-stage">
+            <svg id="sunset-map" viewBox="0 0 1120 690" tabindex="0"
+              aria-label="Map of the 2026 earliest sunset dates in the contiguous United States"
+              aria-describedby="map-help methodology" aria-controls="location"></svg>
+          </div>
           <figcaption id="map-help" class="map-help">
             <span class="pointer-help">Select a location on the map to see its local sunset time.</span>
-            <span class="keyboard-help">Use arrow keys to move the marker and Enter to select a location.</span>
+            <span class="keyboard-help">Arrow keys move the marker. Enter selects a location.</span>
           </figcaption>
         </figure>
-        <section id="location" class="location" aria-label="Selected location" aria-live="polite" hidden></section>
+        <section id="location" class="location" aria-label="Selected location" hidden>
+          <button type="button" class="location-close" aria-label="Close sunset details">×</button>
+          <div class="location-details"></div>
+        </section>
+        <p id="location-status" class="sr-only" role="status"></p>
         <p id="methodology" class="methodology">Calculated using Astronomy Engine for 2026, assuming a level horizon and zero observer elevation. Actual sunset times vary with atmospheric conditions and local terrain.</p>
       </article>
       <noscript><p>This map requires JavaScript.</p></noscript>

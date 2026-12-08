@@ -102,6 +102,7 @@ try {
     copy.removeAttribute('id');
     copy.removeAttribute('tabindex');
     copy.removeAttribute('aria-describedby');
+    copy.removeAttribute('aria-controls');
     copy.setAttribute('x', area.x - bounds.x);
     copy.setAttribute('y', area.y - bounds.y);
     copy.setAttribute('width', area.width);

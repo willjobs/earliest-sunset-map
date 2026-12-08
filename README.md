@@ -1,6 +1,6 @@
 # The earliest sunset of the year
 
-An interactive map of the earliest sunset date across the contiguous United States in 2026. Select a land location for its modeled date and local time. With the map focused, use the arrow keys to move the marker, Enter or Space to select, and Escape to clear the selection. Shift + arrow moves the marker farther.
+An interactive map of the earliest sunset date across the contiguous United States in 2026. Select a land location to see its modeled date and local time in a tooltip. Use the close button or select outside the map to dismiss it. With the map focused, use the arrow keys to move the marker, Enter or Space to select, and Escape to clear the selection. Shift + arrow moves the marker farther.
 
 [Download the PNG](exports/earliest-sunset-2026.png) · [Download the SVG](exports/earliest-sunset-2026.svg)
 
